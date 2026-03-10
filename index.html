@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rumbaterapia — Parque Ciudad del Río · Medellín 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --fire:    #FF3A1E;
+    --gold:    #FFB800;
+    --orchid:  #CC2D8F;
+    --deep:    #0F0518;
+    --mid:     #1C0A35;
+    --teal:    #00E5C3;
+    --cream:   #FFF5E0;
+  }
+
+  body {
+    background: #080010;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 40px 20px;
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ── FLYER WRAPPER ──────────────────────────── */
+  .flyer {
+    width: 680px;
+    position: relative;
+    background: var(--deep);
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 0 80px rgba(204,45,143,.35), 0 0 160px rgba(255,58,30,.15);
+    animation: floatIn .9s cubic-bezier(.22,1,.36,1) both;
+  }
+
+  @keyframes floatIn {
+    from { opacity:0; transform: translateY(40px) scale(.97); }
+    to   { opacity:1; transform: translateY(0)   scale(1); }
+  }
+
+  /* ── RAINBOW BORDER TOP ─────────────────────── */
+  .rainbow-bar {
+    height: 7px;
+    background: linear-gradient(90deg, var(--fire), var(--orchid), #7B2FBF, var(--teal), var(--gold), var(--fire));
+    background-size: 300% 100%;
+    animation: barShift 4s linear infinite;
+  }
+  @keyframes barShift {
+    0%   { background-position: 0% 50%; }
+    100% { background-position: 300% 50%; }
+  }
+
+  /* ── ANIMATED BG ORBS ───────────────────────── */
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(70px);
+    opacity: .22;
+    animation: pulse 6s ease-in-out infinite alternate;
+    pointer-events: none;
+  }
+  .orb1 { width:380px; height:380px; background: var(--orchid); top:-80px; right:-80px; animation-delay:0s; }
+  .orb2 { width:300px; height:300px; background: var(--fire);   bottom:80px; left:-60px; animation-delay:-2s; }
+  .orb3 { width:220px; height:220px; background: var(--teal);   top:50%;  left:55%;  animation-delay:-4s; }
+  @keyframes pulse { from { transform: scale(1); } to { transform: scale(1.25) rotate(15deg); } }
+
+  /* ── NOISE TEXTURE OVERLAY ─────────────────── */
+  .noise {
+    position: absolute; inset: 0; z-index: 1;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+
+  /* ── FLOATING NOTES ─────────────────────────── */
+  .notes-bg {
+    position: absolute; inset: 0; z-index: 0;
+    overflow: hidden; pointer-events: none;
+  }
+  .note {
+    position: absolute;
+    font-size: 22px;
+    opacity: .07;
+    animation: drift linear infinite;
+    color: white;
+  }
+  @keyframes drift {
+    0%   { transform: translateY(110%) rotate(0deg); opacity:.07; }
+    80%  { opacity:.07; }
+    100% { transform: translateY(-20%) rotate(360deg); opacity:0; }
+  }
+
+  /* ── CONTENT ────────────────────────────────── */
+  .content { position: relative; z-index: 2; }
+
+  /* ── HEADER BAND ────────────────────────────── */
+  .header-band {
+    padding: 28px 40px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(255,255,255,.06);
+    animation: fadeSlide .7s .15s both;
+  }
+  .invite-chip {
+    background: linear-gradient(135deg, var(--orchid), #7B2FBF);
+    color: white;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    border-radius: 100px;
+    box-shadow: 0 0 20px rgba(204,45,143,.5);
+  }
+  .to-label {
+    font-size: 11.5px;
+    color: rgba(255,255,255,.45);
+    letter-spacing: .06em;
+    text-align: right;
+    line-height: 1.6;
+  }
+  .to-label strong {
+    display: block;
+    color: var(--gold);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .04em;
+  }
+
+  /* ── HERO ────────────────────────────────────── */
+  .hero {
+    padding: 36px 40px 0;
+    animation: fadeSlide .7s .25s both;
+  }
+  .event-type {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .25em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .event-type::before, .event-type::after {
+    content: '';
+    height: 1px;
+    flex: 1;
+    background: linear-gradient(90deg, transparent, var(--teal));
+  }
+  .event-type::before { background: linear-gradient(90deg, var(--teal), transparent); flex: 0 0 30px; }
+
+  .title-wrap { position: relative; line-height: 1; margin-bottom: 6px; }
+  .title-shadow {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 118px;
+    letter-spacing: .02em;
+    position: absolute;
+    top: 6px; left: 4px;
+    background: linear-gradient(135deg, var(--fire), var(--orchid));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    opacity: .25;
+    pointer-events: none;
+    user-select: none;
+  }
+  .title-main {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 118px;
+    letter-spacing: .02em;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--fire) 40%, var(--orchid) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    position: relative;
+    display: block;
+    animation: shimmer 4s ease-in-out infinite alternate;
+    background-size: 200% 100%;
+  }
+  @keyframes shimmer {
+    from { background-position: 0% 50%; }
+    to   { background-position: 100% 50%; }
+  }
+
+  .subtitle {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 19px;
+    color: rgba(255,255,255,.6);
+    margin-top: -4px;
+    letter-spacing: .02em;
+  }
+  .subtitle em { color: var(--cream); font-style: normal; }
+
+  /* ── DANCER SILHOUETTES ──────────────────────── */
+  .dancers {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    padding: 30px 0 20px;
+    animation: fadeSlide .7s .35s both;
+  }
+  .dancer { font-size: 56px; filter: drop-shadow(0 0 16px rgba(255,184,0,.4)); }
+  .dancer:nth-child(1) { animation: swayL 2.2s ease-in-out infinite; animation-delay: 0s; }
+  .dancer:nth-child(2) { animation: swayR 2.2s ease-in-out infinite; animation-delay: .4s; }
+  .dancer:nth-child(3) { animation: swayL 2.2s ease-in-out infinite; animation-delay: .8s; }
+  @keyframes swayL { 0%,100%{transform:rotate(-5deg) scale(1)} 50%{transform:rotate(5deg) scale(1.06)} }
+  @keyframes swayR { 0%,100%{transform:rotate(5deg)  scale(1)} 50%{transform:rotate(-5deg) scale(1.06)} }
+
+  /* ── DIVIDER ─────────────────────────────────── */
+  .divider {
+    height: 1px;
+    margin: 0 40px;
+    background: linear-gradient(90deg, transparent, var(--orchid), var(--fire), var(--gold), transparent);
+    opacity: .5;
+    animation: fadeSlide .7s .4s both;
+  }
+
+  /* ── INFO CARDS ──────────────────────────────── */
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    padding: 28px 40px;
+    animation: fadeSlide .7s .45s both;
+  }
+  .info-card {
+    background: rgba(255,255,255,.04);
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 14px;
+    padding: 20px 22px;
+    position: relative;
+    overflow: hidden;
+    transition: transform .3s ease, border-color .3s ease;
+  }
+  .info-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(255,184,0,.3);
+  }
+  .info-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+  .info-card.fecha::before  { background: linear-gradient(90deg, var(--fire), var(--gold)); }
+  .info-card.lugar::before  { background: linear-gradient(90deg, var(--teal), #00A884); }
+  .info-card.hora::before   { background: linear-gradient(90deg, var(--orchid), #7B2FBF); }
+  .info-card.libre::before  { background: linear-gradient(90deg, var(--gold), var(--fire)); }
+
+  .info-icon { font-size: 26px; margin-bottom: 8px; display: block; }
+  .info-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,.35);
+    margin-bottom: 4px;
+  }
+  .info-value {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--cream);
+    line-height: 1.2;
+    font-family: 'Playfair Display', serif;
+  }
+  .info-sub {
+    font-size: 12px;
+    color: rgba(255,255,255,.4);
+    margin-top: 4px;
+  }
+
+  /* ── DESCRIPTION ─────────────────────────────── */
+  .desc-block {
+    margin: 0 40px 28px;
+    background: linear-gradient(135deg, rgba(204,45,143,.1), rgba(255,58,30,.06));
+    border: 1px solid rgba(204,45,143,.2);
+    border-radius: 16px;
+    padding: 24px 28px;
+    animation: fadeSlide .7s .55s both;
+  }
+  .desc-block p {
+    font-size: 15px;
+    line-height: 1.75;
+    color: rgba(255,255,255,.7);
+    text-align: center;
+  }
+  .desc-block p strong { color: var(--cream); font-weight: 600; }
+
+  /* ── BENEFITS ────────────────────────────────── */
+  .benefits {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    padding: 0 40px 28px;
+    flex-wrap: wrap;
+    animation: fadeSlide .7s .6s both;
+  }
+  .benefit-pill {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: rgba(255,255,255,.05);
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 100px;
+    padding: 8px 16px;
+    font-size: 12.5px;
+    color: rgba(255,255,255,.75);
+    font-weight: 500;
+    transition: all .3s ease;
+    cursor: default;
+  }
+  .benefit-pill:hover {
+    background: rgba(255,184,0,.12);
+    border-color: rgba(255,184,0,.35);
+    color: var(--cream);
+    transform: scale(1.04);
+  }
+  .benefit-pill span:first-child { font-size: 16px; }
+
+  /* ── ORGANIZER ───────────────────────────────── */
+  .organizer {
+    margin: 0 40px;
+    padding: 22px 28px;
+    background: rgba(255,255,255,.03);
+    border: 1px solid rgba(255,255,255,.06);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    animation: fadeSlide .7s .65s both;
+  }
+  .org-avatar {
+    width: 52px; height: 52px;
+    background: linear-gradient(135deg, var(--orchid), var(--fire));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+    box-shadow: 0 0 20px rgba(204,45,143,.4);
+  }
+  .org-info { flex: 1; }
+  .org-role {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,.35);
+    margin-bottom: 3px;
+  }
+  .org-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--cream);
+    font-weight: 700;
+  }
+  .org-city {
+    font-size: 12px;
+    color: rgba(255,255,255,.4);
+    margin-top: 2px;
+  }
+  .org-badge {
+    background: linear-gradient(135deg, var(--gold), var(--fire));
+    color: var(--deep);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 100px;
+  }
+
+  /* ── FOOTER ──────────────────────────────────── */
+  .footer {
+    margin-top: 28px;
+    padding: 20px 40px;
+    border-top: 1px solid rgba(255,255,255,.06);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    animation: fadeSlide .7s .7s both;
+  }
+  .hashtags {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .hashtag {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .04em;
+    color: rgba(255,255,255,.3);
+    transition: color .3s;
+    cursor: default;
+  }
+  .hashtag:hover { color: var(--teal); }
+  .free-badge {
+    background: linear-gradient(135deg, var(--fire), var(--orchid));
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    padding: 8px 20px;
+    border-radius: 100px;
+    box-shadow: 0 0 25px rgba(255,58,30,.45);
+    animation: glow 2s ease-in-out infinite alternate;
+  }
+  @keyframes glow {
+    from { box-shadow: 0 0 15px rgba(255,58,30,.4); }
+    to   { box-shadow: 0 0 35px rgba(204,45,143,.7); }
+  }
+
+  @keyframes fadeSlide {
+    from { opacity:0; transform: translateY(18px); }
+    to   { opacity:1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<div class="flyer">
+  <!-- BG FX -->
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+  <div class="noise"></div>
+  <div class="notes-bg" id="notes"></div>
+
+  <!-- RAINBOW BAR TOP -->
+  <div class="rainbow-bar"></div>
+
+  <div class="content">
+
+    <!-- HEADER BAND -->
+    <div class="header-band">
+      <div class="invite-chip">✦ Invitación Especial ✦</div>
+      <div class="to-label">
+        Para:
+        <strong>Alcaldía de Medellín</strong>
+        Secretaría de Bienestar Social
+      </div>
+    </div>
+
+    <!-- HERO -->
+    <div class="hero">
+      <div class="event-type">Evento de bienestar comunitario · Medellín 2026</div>
+      <div class="title-wrap">
+        <span class="title-shadow" aria-hidden="true">RUMBATERAPIA</span>
+        <span class="title-main">RUMBATERAPIA</span>
+      </div>
+      <div class="subtitle">Salud · <em>Alegría</em> · Comunidad · <em>Movimiento</em></div>
+    </div>
+
+    <!-- DANCERS -->
+    <div class="dancers">
+      <span class="dancer">💃</span>
+      <span class="dancer">🎵</span>
+      <span class="dancer">🕺</span>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- INFO CARDS -->
+    <div class="info-grid">
+      <div class="info-card fecha">
+        <span class="info-icon">📅</span>
+        <div class="info-label">Fecha del evento</div>
+        <div class="info-value">Sábado<br>14 de Marzo, 2026</div>
+      </div>
+      <div class="info-card lugar">
+        <span class="info-icon">📍</span>
+        <div class="info-label">Lugar</div>
+        <div class="info-value">Parque Ciudad del Río</div>
+        <div class="info-sub">Medellín · Antioquia · Colombia</div>
+      </div>
+      <div class="info-card hora">
+        <span class="info-icon">🕐</span>
+        <div class="info-label">Actividad</div>
+        <div class="info-value">Baile terapéutico al aire libre</div>
+      </div>
+      <div class="info-card libre">
+        <span class="info-icon">🎉</span>
+        <div class="info-label">Acceso</div>
+        <div class="info-value">Entrada Libre</div>
+        <div class="info-sub">Abierto a toda la ciudadanía</div>
+      </div>
+    </div>
+
+    <!-- DESCRIPTION -->
+    <div class="desc-block">
+      <p>
+        Te invitamos a ser parte de una experiencia transformadora que fusiona
+        <strong>música, baile y bienestar</strong>. La Rumbaterapia es mucho más que un evento —
+        es un espacio de <strong>integración social, salud mental y alegría colectiva</strong>
+        para los habitantes de Medellín.
+      </p>
+    </div>
+
+    <!-- BENEFITS -->
+    <div class="benefits">
+      <div class="benefit-pill"><span>🎶</span> Música en vivo</div>
+      <div class="benefit-pill"><span>💃</span> Baile terapéutico</div>
+      <div class="benefit-pill"><span>🌿</span> Bienestar integral</div>
+      <div class="benefit-pill"><span>🤝</span> Integración social</div>
+      <div class="benefit-pill"><span>🧘</span> Salud mental</div>
+      <div class="benefit-pill"><span>🌟</span> Comunidad activa</div>
+    </div>
+
+    <!-- ORGANIZER -->
+    <div class="organizer">
+      <div class="org-avatar">🎤</div>
+      <div class="org-info">
+        <div class="org-role">Organizador del evento</div>
+        <div class="org-name">Julio César Gutiérrez</div>
+        <div class="org-city">Medellín, Colombia</div>
+      </div>
+      <div class="org-badge">⭐ Organizador</div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+      <div class="hashtags">
+        <span class="hashtag">#RumbaTerapia</span>
+        <span class="hashtag">#AlcaldíaMedellín</span>
+        <span class="hashtag">#MedellínVive</span>
+        <span class="hashtag">#CiudadDelRío</span>
+      </div>
+      <div class="free-badge">¡Entrada Gratis!</div>
+    </div>
+
+  </div><!-- end content -->
+
+  <!-- RAINBOW BAR BOTTOM -->
+  <div class="rainbow-bar"></div>
+</div>
+
+<script>
+  // Floating musical notes
+  const notesContainer = document.getElementById('notes');
+  const symbols = ['♩','♪','♫','♬','🎵','🎶','★','✦'];
+  for (let i = 0; i < 22; i++) {
+    const el = document.createElement('span');
+    el.className = 'note';
+    el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+    el.style.left   = Math.random() * 100 + '%';
+    el.style.bottom = '-10%';
+    el.style.animationDuration  = (8 + Math.random() * 14) + 's';
+    el.style.animationDelay     = (Math.random() * 12) + 's';
+    el.style.fontSize = (14 + Math.random() * 18) + 'px';
+    notesContainer.appendChild(el);
+  }
+</script>
+</body>
+</html>
